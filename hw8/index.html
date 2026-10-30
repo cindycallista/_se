@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Taskline turns course deadlines into a realistic daily study plan.">
+  <title>Taskline — Study Load Planner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../">Taskline</a>
+    <div class="student">楊莉思 · 111210555</div>
+  </header>
+
+  <main class="layout">
+    <section class="entry" aria-labelledby="entry-title">
+      <div class="section-heading">
+        <h1 id="entry-title">Build today’s study queue</h1>
+        <p>Add the work once. Taskline ranks it by deadline, effort, and importance.</p>
+      </div>
+
+      <form id="task-form">
+        <label>
+          Task
+          <input id="task-title" name="title" maxlength="70" placeholder="Finish database worksheet" required>
+        </label>
+
+        <label>
+          Course
+          <input id="task-course" name="course" maxlength="30" placeholder="Database Systems" required>
+        </label>
+
+        <div class="field-row">
+          <label>
+            Due date
+            <input id="task-due" name="due" type="datetime-local" required>
+          </label>
+          <label>
+            Work estimate
+            <select id="task-effort" name="effort">
+              <option value="30">30 minutes</option>
+              <option value="60" selected>1 hour</option>
+              <option value="90">1.5 hours</option>
+              <option value="120">2 hours</option>
+              <option value="180">3 hours</option>
+              <option value="240">4 hours</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Importance
+          <input id="task-importance" name="importance" type="range" min="1" max="5" value="3">
+          <span class="range-value"><span id="importance-value">3</span> / 5</span>
+        </label>
+
+        <button class="primary" type="submit">Add to queue</button>
+      </form>
+
+      <div class="capacity">
+        <label for="capacity">Time available today</label>
+        <select id="capacity">
+          <option value="60">1 hour</option>
+          <option value="90">1.5 hours</option>
+          <option value="120" selected>2 hours</option>
+          <option value="180">3 hours</option>
+          <option value="240">4 hours</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="workspace" aria-labelledby="queue-title">
+      <div class="queue-header">
+        <div>
+          <h2 id="queue-title">Priority queue</h2>
+          <p id="queue-summary">No tasks yet.</p>
+        </div>
+        <div class="toolbar">
+          <button id="export-button" class="secondary" type="button">Export CSV</button>
+          <button id="clear-completed" class="text-button" type="button">Clear completed</button>
+        </div>
+      </div>
+
+      <div id="today-plan" class="today-plan" aria-live="polite"></div>
+      <div id="task-list" class="task-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <template id="task-template">
+    <article class="task-item">
+      <div class="rank"></div>
+      <div class="task-main">
+        <div class="task-line">
+          <h3></h3>
+          <span class="status"></span>
+        </div>
+        <p class="meta"></p>
+        <div class="progress-track"><span></span></div>
+      </div>
+      <div class="task-actions">
+        <button class="work-button" type="button">+25 min</button>
+        <button class="done-button" type="button">Done</button>
+        <button class="remove-button" type="button" aria-label="Remove task">×</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
