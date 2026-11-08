@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pantry Note tracks household supplies and expiry dates in the browser.">
+  <title>Pantry Note</title>
+  <link rel="stylesheet" href="pantry.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="../">SE / Week 9</a>
+    <div>
+      <strong>Pantry Note</strong>
+      <span>楊莉思 · 111210555</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="entry-panel" aria-labelledby="entry-title">
+      <h1 id="entry-title">Add pantry item</h1>
+      <form id="item-form">
+        <label for="item-name">Item</label>
+        <input id="item-name" name="name" maxlength="40" placeholder="Brown rice" required>
+
+        <div class="field-row">
+          <label>
+            Category
+            <select id="item-category" name="category">
+              <option>Dry goods</option>
+              <option>Fresh food</option>
+              <option>Frozen</option>
+              <option>Drinks</option>
+              <option>Household</option>
+            </select>
+          </label>
+          <label>
+            Quantity
+            <input id="item-quantity" name="quantity" type="number" min="1" max="999" value="1" required>
+          </label>
+        </div>
+
+        <label for="item-expiry">Best before</label>
+        <input id="item-expiry" name="expiry" type="date" required>
+
+        <button class="primary" type="submit">Save item</button>
+      </form>
+
+      <div class="storage-actions">
+        <button id="load-sample" type="button">Load sample</button>
+        <button id="export-data" type="button">Export JSON</button>
+      </div>
+      <p class="storage-note">Items stay in this browser. The Cloudflare deployment does not collect personal data.</p>
+    </section>
+
+    <section class="inventory" aria-labelledby="inventory-title">
+      <div class="inventory-heading">
+        <div>
+          <h2 id="inventory-title">Current inventory</h2>
+          <p id="inventory-summary"></p>
+        </div>
+        <button id="remove-expired" type="button">Remove expired</button>
+      </div>
+
+      <div class="toolbar">
+        <label>
+          Search
+          <input id="search" type="search" placeholder="Item or category">
+        </label>
+        <label>
+          Show
+          <select id="status-filter">
+            <option value="all">All items</option>
+            <option value="fresh">Fresh</option>
+            <option value="soon">Due within 7 days</option>
+            <option value="expired">Expired</option>
+          </select>
+        </label>
+        <button id="toggle-sort" type="button">Expiry: soonest first</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Category</th>
+              <th>Qty.</th>
+              <th>Best before</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="inventory-rows"></tbody>
+        </table>
+        <p id="empty-state" hidden>No items match this view.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Cloudflare Pages assignment · data is stored with localStorage</footer>
+  <script src="pantry.js"></script>
+</body>
+</html>

@@ -15,3 +15,4 @@ Website: https://cindycallista.github.io/_se/
 | `hw6` | Docker microservice task board | [Live Demo](https://cindycallista.github.io/_se/hw6/) |
 | `hw7` | Repair request app with three test layers | [Live Demo](https://cindycallista.github.io/_se/hw7/) |
 | `hw8` | Taskline study load planner | [Live Demo](https://cindycallista.github.io/_se/hw8/) |
+| `hw9` | Pantry Note expiry tracker | [Live Demo](https://cindycallista.github.io/_se/hw9/) |
